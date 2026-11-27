@@ -1,0 +1,26 @@
+# Contoh deploy: container Bun tanpa dependensi runtime, kode read-only.
+# Salin src/, dist/ dan package.json ke ./app lalu: docker compose up -d
+name: minithello
+services:
+  minithello:
+    image: oven/bun:1.4.5-slim
+    container_name: minithello
+    restart: unless-stopped
+    user: "10001:10001"
+    working_dir: /app
+    command: ["bun", "src/server/server.ts"]
+    environment:
+      HOME: /tmp
+      NODE_ENV: production
+      PORT: "33338"
+    ports:
+      - "127.0.0.1:33338:33338"   # di belakang reverse proxy (nginx) dengan dukungan WebSocket
+    volumes:
+      - ./app:/app:ro
+    tmpfs:
+      - /tmp
+    read_only: true
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

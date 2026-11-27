@@ -1,0 +1,22 @@
+{
+  "name": "minithello",
+  "version": "1.0.0",
+  "description": "MiniThello — Reversi berbasis web dengan AI minimax alpha-beta, Mode Belajar Minimax, dan PvP online. Kelanjutan skripsi 2013.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "start": "bun run src/server/server.ts",
+    "dev": "bun run scripts/build.ts && bun run src/server/server.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/outfit": "^5.3.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}
